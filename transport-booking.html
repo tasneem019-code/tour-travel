@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Booking | Travel India</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+  background:#222;
+  color:#fff;
+  padding:15px 0;
+}
+
+.header-container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:600;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:20px;
+}
+
+/* BOOKING BOX */
+.booking-wrapper{
+  max-width:900px;
+  margin:50px auto;
+  background:#fff;
+  border-radius:12px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.booking-title{
+  text-align:center;
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.transport-type{
+  text-align:center;
+  font-size:18px;
+  color:#ff5722;
+  margin-bottom:30px;
+}
+
+/* FORM */
+.booking-form{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.booking-form input,
+.booking-form select{
+  padding:12px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  width:100%;
+}
+
+.full{
+  grid-column:1/-1;
+}
+
+.book-btn{
+  margin-top:30px;
+  background:#ff5722;
+  border:none;
+  color:#fff;
+  padding:14px;
+  font-size:16px;
+  border-radius:30px;
+  cursor:pointer;
+  width:100%;
+}
+
+/* INFO BOX */
+.info{
+  margin-top:25px;
+  background:#f7f7f7;
+  padding:15px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+/* FOOTER */
+footer{
+  margin-top:60px;
+  background:#222;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="logo">Travel<span style="color:#ff5722">India</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="packages.html">Packages</a>
+    </nav>
+  </div>
+</header>
+
+<div class="booking-wrapper">
+
+  <h2 class="booking-title">Transport Booking</h2>
+  <p class="transport-type" id="transportType">Loading...</p>
+
+  <form class="booking-form">
+
+    <input type="text" placeholder="From City" required>
+    <input type="text" placeholder="To City" required>
+
+    <input type="date" required>
+    <input type="number" placeholder="Passengers" min="1" required>
+
+    <select>
+      <option>Select Class / Vehicle</option>
+      <option>Economy</option>
+      <option>Business</option>
+      <option>AC</option>
+      <option>Non-AC</option>
+    </select>
+
+    <input type="text" placeholder="Contact Number">
+
+    <input type="email" placeholder="Email Address" class="full">
+
+    <button type="submit" class="book-btn">Confirm Booking</button>
+  </form>
+
+  <div class="info">
+    ✔ Secure booking <br>
+    ✔ Best price guarantee <br>
+    ✔ 24/7 customer support
+  </div>
+
+</div>
+
+<footer>
+  © 2025 Travel India. All Rights Reserved.
+</footer>
+
+<script>
+  // Get transport type from URL
+  const params = new URLSearchParams(window.location.search);
+  const type = params.get("type");
+
+  if(type){
+    document.getElementById("transportType").innerText =
+      "Booking for: " + type;
+  } else {
+    document.getElementById("transportType").innerText =
+      "Select Transport";
+  }
+</script>
+
+</body>
+</html>

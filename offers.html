@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Exclusive Offers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  font-family: Arial;
+  background:#f2f5ff;
+  margin:0;
+}
+
+/* header */
+.header{
+  background:#0a3cff;
+  color:white;
+  padding:18px;
+  text-align:center;
+  font-size:22px;
+}
+
+/* offer cards */
+.container{
+  max-width:900px;
+  margin:40px auto;
+  padding:10px;
+}
+
+.offer{
+  background:white;
+  padding:18px;
+  margin-bottom:16px;
+  border-radius:12px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.offer h2{
+  margin:0 0 6px 0;
+}
+
+.btn{
+  padding:10px 16px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  color:white;
+  margin-top:10px;
+}
+
+.red{background:#ff3b30}
+.green{background:#0fbf5f}
+.pink{background:#ff3fa7}
+</style>
+</head>
+
+<body>
+
+<div class="header">🔥 Exclusive Travel Offers</div>
+
+<div class="container">
+
+  <!-- Summer sale -->
+  <div class="offer">
+    <h2>🔥 Summer Sale – Up to 30% OFF</h2>
+    <p>Valid on <b>Goa</b> & <b>Kerala</b> packages</p>
+    <button class="btn red" onclick="window.location.href='goa-summer-sale.html'">
+      Grab Deal
+    </button>
+  </div>
+
+  <!-- Family special -->
+  <div class="offer">
+    <h2>👨‍👩‍👧 Family Special</h2>
+    <p>Kids stay free on selected tours</p>
+    <button class="btn green" onclick="window.location.href='family-special.html'">
+      View Offer
+    </button>
+  </div>
+
+  <!-- Honeymoon -->
+  <div class="offer">
+    <h2>💑 Honeymoon Deal</h2>
+    <p>Romantic packages with candlelight dinner</p>
+    <button class="btn pink" onclick="window.location.href='honeymoon-deal.html'">
+      Book Now
+    </button>
+  </div>
+
+</div>
+
+</body>
+</html>
