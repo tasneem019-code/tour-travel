@@ -203,7 +203,7 @@ nav a {
 }
 
 .search-box button {
-  background: #0078ff;
+  background: #ff5722;
   color: #fff;
   border: none;
   cursor: pointer;
@@ -329,6 +329,78 @@ footer {
   text-align: center;
   padding: 20px;
 }
+.explore-title{
+ text-align:center;
+ margin-bottom:20px;
+ font-size:28px;
+ animation:fadeUp .8s ease;
+}
+
+.explore-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+
+.explore-card{
+ border-radius:18px;
+ overflow:hidden;
+ position:relative;
+ cursor:pointer;
+ box-shadow:0 15px 35px rgba(0,0,0,.18);
+ background:white;
+ transform:translateY(30px);
+ opacity:0;
+ animation:riseIn .8s forwards;
+}
+
+.explore-card:nth-child(2){animation-delay:.1s}
+.explore-card:nth-child(3){animation-delay:.2s}
+.explore-card:nth-child(4){animation-delay:.3s}
+
+.explore-card img{
+ width:100%;
+ height:200px;
+ object-fit:cover;
+ transition:.5s;
+}
+
+.explore-card:hover img{
+ transform:scale(1.09);
+ filter:brightness(.85);
+}
+
+.explore-name{
+ padding:12px;
+ font-weight:600;
+ text-align:center;
+ background:linear-gradient(135deg,#ffffff,#f6f6ff);
+}
+
+.explore-card:hover{
+ transform:translateY(-8px) scale(1.02);
+ transition:.4s;
+}
+
+/* floating glow effect */
+.explore-card::after{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);
+ opacity:0;
+}
+.explore-card:hover::after{
+ opacity:1;
+ transition:.5s;
+}
+
+/* entry animation */
+@keyframes riseIn{
+ from{opacity:0;transform:translateY(40px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
 </style>
 </head>
 <script>
@@ -546,33 +618,34 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
   </div>
 </section>
-<section id="explore-more" class="section">
-  <h2 style="text-align:center;margin-bottom:20px;">✨ Explore More Destinations</h2>
+<section id="explore-more" class="section explore-section">
+  <h2 class="explore-title">✨ Explore More Destinations</h2>
 
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px">
+  <div class="explore-grid">
 
-    <div onclick="openPackage('manali')" style="cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.2)">
-      <img src="https://pushpendragautam.in/Images%20for%20Posts/2017/Jan/Solong%20Manali/snowfall-in-himachal-pradesh-india-pics-manali-snowfall-pics-best-travel-blogger-india-4.jpg" style="width:100%;height:180px;object-fit:cover">
-      <div style="padding:10px"><strong>Manali</strong></div>
+    <div class="explore-card" onclick="openPackage('manali')">
+      <img src="https://pushpendragautam.in/Images%20for%20Posts/2017/Jan/Solong%20Manali/snowfall-in-himachal-pradesh-india-pics-manali-snowfall-pics-best-travel-blogger-india-4.jpg">
+      <div class="explore-name">Manali</div>
     </div>
 
-    <div onclick="openPackage('ladakh')" style="cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.2)">
-      <img src="https://cdn.audleytravel.com/3868/2761/79/1016845-leh-monastry-ladakh-india.jpg" style="width:100%;height:180px;object-fit:cover">
-      <div style="padding:10px"><strong>Ladakh</strong></div>
+    <div class="explore-card" onclick="openPackage('ladakh')">
+      <img src="https://cdn.audleytravel.com/3868/2761/79/1016845-leh-monastry-ladakh-india.jpg">
+      <div class="explore-name">Ladakh</div>
     </div>
 
-    <div onclick="openPackage('shimla')" style="cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.2)">
-      <img src="https://www.clubmahindra.com/blog/media/section_images/shuttersto-026b0fa609daf35.jpg" style="width:100%;height:180px;object-fit:cover">
-      <div style="padding:10px"><strong>Shimla</strong></div>
+    <div class="explore-card" onclick="openPackage('shimla')">
+      <img src="https://www.clubmahindra.com/blog/media/section_images/shuttersto-026b0fa609daf35.jpg">
+      <div class="explore-name">Shimla</div>
     </div>
 
-    <div onclick="openPackage('ooty')" style="cursor:pointer;border-radius:14px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.2)">
-      <img src="https://experiencekerala.in/kerala-tourism-blog/wp-content/uploads/2020/03/13-25-960x576.jpg" style="width:100%;height:180px;object-fit:cover">
-      <div style="padding:10px"><strong>Ooty</strong></div>
+    <div class="explore-card" onclick="openPackage('ooty')">
+      <img src="https://experiencekerala.in/kerala-tourism-blog/wp-content/uploads/2020/03/13-25-960x576.jpg">
+      <div class="explore-name">Ooty</div>
     </div>
 
   </div>
 </section>
+
 
 <section id="destinations" class="section">
   <h2 class="section-title">Popular Destinations</h2>
